@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love 🎂</title>
+    <!-- ฟอนต์ภาษาไทยน่ารักๆ จาก Google Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- เอฟเฟกต์พลุกระดาษ (Confetti) -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Mali', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        p.subtitle {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        /* --- ส่วนของเค้ก --- */
+        .cake-container {
+            position: relative;
+            margin-top: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-container:hover {
+            transform: scale(1.03);
+        }
+
+        .cake {
+            position: relative;
+            width: 240px;
+            height: 130px;
+            background: #ff8fa3;
+            border-radius: 15px 15px 5px 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin: 0 auto;
+        }
+
+        /* ครีมราดหน้าเค้ก */
+        .frosting {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 45px;
+            background: #fff0f3;
+            border-radius: 15px 15px 25px 25px;
+            box-shadow: 0 4px 0 #ffc2d1;
+        }
+
+        /* จานรองเค้ก */
+        .plate {
+            width: 280px;
+            height: 15px;
+            background: #ffffff;
+            border-radius: 10px;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- เทียนและเปลวไฟ --- */
+        .candles {
+            display: flex;
+            justify-content: space-around;
+            width: 160px;
+            margin: 0 auto;
+            position: relative;
+            top: 10px;
+            z-index: 2;
+        }
+
+        .candle {
+            width: 14px;
+            height: 45px;
+            background: repeating-linear-gradient(
+                45deg,
+                #fff,
+                #fff 5px,
+                #74c0fc 5px,
+                #74c0fc 10px
+            );
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .flame {
+            width: 16px;
+            height: 24px;
+            background: radial-gradient(ellipse at bottom, #fff 0%, #ffec99 40%, #ff922b 80%, #f76707 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -26px;
+            left: -1px;
+            box-shadow: 0 0 15px #ff922b, 0 0 30px #ffc078;
+            animation: flicker 0.8s infinite alternate;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: scale(0.2) translateY(-10px);
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.08) rotate(2deg); }
+        }
+
+        /* --- การ์ดอวยพร (ซ่อนไว้ตอนแรก) --- */
+        .card-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 10;
+        }
+
+        .card-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .card {
+            background: #fff;
+            max-width: 420px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            transform: translateY(30px) scale(0.9);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+        }
+
+        .card-overlay.show .card {
+            transform: translateY(0) scale(1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            border: 4px solid #ffe3e3;
+        }
+
+        .card h2 {
+            color: #e64980;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #495057;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn-reset {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-reset:hover {
+            background: #fa5252;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cake-section">
+        <h1>For my belove Mark 🎂</h1>
+        <p class="subtitle">Make a wish "click on the candles" for blowing a candle!</p>
+
+        <div class="cake-container">
+            <div class="candles">
+                <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+                <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+                <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+            </div>
+            <div class="cake">
+                <div class="frosting"></div>
+            </div>
+            <div class="plate"></div>
+        </div>
+    </div>
+
+    <!-- การ์ดอวยพรที่จะเด้งขึ้นมา -->
+    <div class="card-overlay" id="cardOverlay">
+        <div class="card">
+            <!-- เปลี่ยนชื่อไฟล์รูปตรง src ด้านล่างนี้ -->
+            <img src="hbd.jpg" alt="รูปคู่ของเรา" onerror="this.src='https://unsplash.com'">
+            <h2>Happy Birthday Mark❤️</h2>
+            <p>
+                I hope you're stay healthy and be happy<br>
+                Everything that you May  wish for come true<br>
+                Thank you for everything. Wishing you a very special birthday.
+                I love you baby!
+            </p>
+            <button class="btn-reset" onclick="resetCake()">ACCEPT WISHES 🕯️</button>
+        </div>
+    </div>
+
+    <script>
+        let blownCount = 0;
+        const totalCandles = document.querySelectorAll('.candle').length;
+
+        function blowCandle(candleElement) {
+            const flame = candleElement.querySelector('.flame');
+            if (!flame.classList.contains('out')) {
+                flame.classList.add('out');
+                blownCount++;
+
+                if (blownCount === totalCandles) {
+                    setTimeout(() => {
+                        showCard();
+                    }, 600);
+                }
+            }
+        }
+
+        function showCard() {
+            document.getElementById('cardOverlay').classList.add('show');
+            // ยิงพลุกระดาษฉลอง
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function resetCake() {
+            document.getElementById('cardOverlay').classList.remove('show');
+            const flames = document.querySelectorAll('.flame');
+            flames.forEach(flame => flame.classList.remove('out'));
+            blownCount = 0;
+        }
+    </script>
+
+</body>
+</html>
