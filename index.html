@@ -174,13 +174,15 @@
             transform: translateY(0) scale(1);
         }
 
-        .card img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            border-radius: 14px;
-            margin-bottom: 18px;
-            border: 4px solid #ffe3e3;
+       .card img {
+          width: 100%;
+          height: auto;        /* ปรับความสูงตามสัดส่วนรูปจริง */
+          max-height: 320px;   /* กันไม่ให้รูปสูงล้นจอเกินไป */
+          object-fit: contain; /* โชว์รูปเต็มใบไม่ตัดขอบ */
+          border-radius: 14px;
+          margin-bottom: 18px;
+          border: 4px solid #ffe3e8;
+}
         }
 
         .card h2 {
